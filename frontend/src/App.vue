@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { listarEquipamentos } from './services/equipamentoService'
+import FormularioEquipamento from './components/FormularioEquipamento.vue'
+
 
 const nomesStatus = {
   OPERACIONAL: 'Operacional',
@@ -45,7 +47,7 @@ onMounted(carregar)
 <template>
   <main>
     <h1>Lode Manutenções</h1>
-
+    <FormularioEquipamento @salvo="carregar" />
     <p v-if="erro" class="erro">{{ erro }}</p>
 
     <input v-model="busca" type="search" placeholder="Buscar por nome..." aria-label="Buscar por nome" />

@@ -9,3 +9,17 @@ export async function listarEquipamentos() {
 
   return resposta.json();
 }
+
+export async function cadastrarEquipamento(dados) {
+  const resposta = await fetch(URL_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Erro ao cadastrar equipamento");
+  }
+
+  return resposta.json();
+}
