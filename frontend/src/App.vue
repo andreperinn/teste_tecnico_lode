@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { listarEquipamentos } from './services/equipamentoService'
+import { alterarStatus, excluirEquipamento, listarEquipamentos } from './services/equipamentoService'
 import FormularioEquipamento from './components/FormularioEquipamento.vue'
 
 
@@ -40,7 +40,25 @@ async function carregar() {
     erro.value = 'Não foi possível carregar os equipamentos.'
   }
 }
+async function mudarStatus(id, status) {
+  try {
+    await alterarStatus(id, status)
+    await carregar()
+  } catch {
+    erro.value = 'Não foi possível alterar o status.'
+  }
+}
 
+async function excluir(equipamento) {
+  if (!confirm(`Excluir "${equipamento.nome}"?`)) return
+
+  try {
+    await excluirEquipamento(equipamento.id)
+    await carregar()
+  } catch {
+    erro.value = 'Não foi possível excluir o equipamento.'
+  }
+}
 onMounted(carregar)
 </script>
 
@@ -59,6 +77,7 @@ onMounted(carregar)
           <th>Tipo</th>
           <th>Instalação</th>
           <th>Status</th>
+          <th>Ações</th>
         </tr>
       </thead>
       <tbody>
@@ -67,9 +86,15 @@ onMounted(carregar)
           <td>{{ nomesTipo[equipamento.tipo] }}</td>
           <td>{{ formatarData(equipamento.dataInstalacao) }}</td>
           <td>
-            <span class="status" :class="equipamento.status.toLowerCase()">
-              {{ nomesStatus[equipamento.status] }}
-            </span>
+            <select class="status" :class="equipamento.status.toLowerCase()" :value="equipamento.status"
+              :aria-label="`Status de ${equipamento.nome}`" @change="mudarStatus(equipamento.id, $event.target.value)">
+              <option v-for="(nome, valor) in nomesStatus" :key="valor" :value="valor">
+                {{ nome }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <button type="button" class="excluir" @click="excluir(equipamento)">Excluir</button>
           </td>
         </tr>
       </tbody>

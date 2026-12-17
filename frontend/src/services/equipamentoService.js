@@ -23,3 +23,25 @@ export async function cadastrarEquipamento(dados) {
 
   return resposta.json();
 }
+
+export async function alterarStatus(id, status) {
+  const resposta = await fetch(`${URL_API}/${id}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Erro ao alterar status");
+  }
+
+  return resposta.json();
+}
+
+export async function excluirEquipamento(id) {
+  const resposta = await fetch(`${URL_API}/${id}`, { method: "DELETE" });
+
+  if (!resposta.ok) {
+    throw new Error("Erro ao excluir equipamento");
+  }
+}
